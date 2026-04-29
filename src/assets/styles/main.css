@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  /* Backgrounds */
+  --color-bg: #0d0b18;
+  --color-bg-2: #13101f;
+  --color-bg-3: #1a1630;
+  --color-panel: #16122a;
+  --color-panel-2: #1e1938;
+
+  /* Accents */
+  --color-accent: #c89bff;
+  --color-accent-2: #8b5cf6;
+  --color-accent-3: #e8c4ff;
+  --color-gold: #f0c060;
+  --color-gold-2: #d4a040;
+
+  /* Text */
+  --color-text: #e8e0f5;
+  --color-text-2: #a598c8;
+  --color-text-3: #6b5e8a;
+
+  /* Character colors */
+  --color-char-shen: #6ab3ff;
+  --color-char-li: #ff7eb3;
+  --color-char-qi: #ffd86e;
+  --color-char-qin: #7de8cb;
+  --color-char-xia: #c8a0ff;
+
+  /* Status */
+  --color-danger: #f87171;
+  --color-success: #4ade80;
+
+  /* Character avatar gradients */
+  --color-avatar-shen-from: #1a3a5c;
+  --color-avatar-shen-to: #2a5a8c;
+  --color-avatar-li-from: #5c1a2a;
+  --color-avatar-li-to: #8c2a4a;
+  --color-avatar-qi-from: #5c4a1a;
+  --color-avatar-qi-to: #8c7030;
+  --color-avatar-qin-from: #1a5c4a;
+  --color-avatar-qin-to: #2a8c6a;
+  --color-avatar-xia-from: #3a1a5c;
+  --color-avatar-xia-to: #6a2a8c;
+
+  /* Custom shadows */
+  --shadow-glow-purple: 0 0 14px rgba(180,100,255,0.25);
+  --shadow-glow-accent: 0 0 10px rgba(139,92,246,0.35);
+  --shadow-glow-success: 0 0 5px rgba(74,222,128,0.5);
+  --shadow-focus: 0 0 0 3px rgba(139,92,246,0.07);
+  --shadow-btn: 0 2px 10px rgba(139,92,246,0.32);
+  --shadow-btn-hover: 0 4px 14px rgba(139,92,246,0.48);
+  --shadow-card: 0 2px 8px rgba(139,92,246,0.25);
+
+  /* Borders */
+  --color-border: rgba(180,140,255,0.15);
+  --color-border2: rgba(180,140,255,0.08);
+
+  /* Fonts */
+  --font-serif: 'Noto Serif SC', serif;
+  --font-sans: 'Noto Sans SC', sans-serif;
+
+  /* Animations */
+  --animate-msg-in: msgIn 0.28s ease;
+  --animate-typing-bounce: typingBounce 1.2s infinite;
+
+  @keyframes msgIn {
+    0% { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-5px); opacity: 1; }
+  }
+}
+
+/* Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Starfield background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 50% 15%, rgba(200,155,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 70%, rgba(255,255,255,0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 85%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 10%, rgba(200,155,255,0.4) 0%, transparent 100%),
+    radial-gradient(800px 400px at 50% 0%, rgba(60,20,100,0.6) 0%, transparent 70%),
+    radial-gradient(600px 600px at 80% 100%, rgba(30,10,70,0.5) 0%, transparent 70%);
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-text-3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-2);
+}
+
+/* Focus styles */
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid rgba(139, 92, 246, 0.5);
+  outline-offset: 2px;
+}
+
+/* Character bubble background */
+.char-bubble {
+  background: rgba(22,18,42,0.9);
+}
+
+/* Character avatar backgrounds */
+.avatar-shen { background: linear-gradient(135deg, var(--color-avatar-shen-from), var(--color-avatar-shen-to)); }
+.avatar-li { background: linear-gradient(135deg, var(--color-avatar-li-from), var(--color-avatar-li-to)); }
+.avatar-qi { background: linear-gradient(135deg, var(--color-avatar-qi-from), var(--color-avatar-qi-to)); }
+.avatar-qin { background: linear-gradient(135deg, var(--color-avatar-qin-from), var(--color-avatar-qin-to)); }
+.avatar-xia { background: linear-gradient(135deg, var(--color-avatar-xia-from), var(--color-avatar-xia-to)); }
+
+/* Common input focus styles */
+.input-focus {
+  @apply focus:border-accent-2/40;
+  box-shadow: var(--shadow-focus);
+}
+
+/* Shadow utilities */
+.shadow-glow-purple { box-shadow: var(--shadow-glow-purple); }
+.shadow-glow-accent { box-shadow: var(--shadow-glow-accent); }
+.shadow-glow-success { box-shadow: var(--shadow-glow-success); }
+.shadow-btn { box-shadow: var(--shadow-btn); }
+.shadow-btn-hover { box-shadow: var(--shadow-btn-hover); }
+.shadow-card { box-shadow: var(--shadow-card); }
